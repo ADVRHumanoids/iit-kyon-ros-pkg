@@ -18,6 +18,7 @@
     <arg name="velodyne" default="false" />
     <arg name="camera_front_up" default="false" />
     <arg name="camera_front_down" default="false" />
+    <arg name="lidar" default="false"/>
 
     <!-- Simulator wrapper parameters -->
     <arg name="enable_mjctl" default="false"/>
@@ -50,12 +51,16 @@
     <let name="web_viewer_port_flag" value="--web-port=$(var web_viewer_port)" if="$(var web_viewer)"/>
     <let name="web_viewer_port_flag" value="" unless="$(var web_viewer)"/>
 
+    <let name="lidar_flag" value="--xml=$(find-pkg-share kyon_mujoco)/config/lidar_qt128.xml" if="$(var lidar)"/>
+    <let name="lidar_flag" value="" unless="$(var lidar)"/>
+
     <executable name="xbot2_mujoco" output="screen" cmd="$(find-pkg-prefix kyon_mujoco)/lib/kyon_mujoco/launch_simulator.bash
         --name kyon
         --urdf-cmd $(var urdf_command)
         --srdf-cmd $(var srdf_command)
         --xml-cmd $(var cfg_xml_command)
         --xml $(var world)
+        $(var lidar_flag)
         --detect-spawn-locations
         $(var mjctl_flag)
         $(var terrain_scan_body_flag)
