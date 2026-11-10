@@ -27,6 +27,8 @@
     <arg name="headless" default="false"/>
     <arg name="web_viewer" default="false"/>
     <arg name="web_viewer_port" default="8081"/>
+    <!-- Target real-time factor of the simulation -->
+    <arg name="rtf" default="1.0"/>
 
 
     <!-- Load the URDF/SRDF into the ROS Parameter Server -->
@@ -73,6 +75,7 @@
         $(var headless_flag)
         $(var web_viewer_flag)
         $(var web_viewer_port_flag)
+        --target-rtf $(var rtf)
         " >
         <env name="PYTHONUNBUFFERED" value="1" />
     </executable>
