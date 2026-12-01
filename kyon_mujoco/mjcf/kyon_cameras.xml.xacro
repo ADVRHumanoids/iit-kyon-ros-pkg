@@ -5,11 +5,12 @@
 
     <reference element="body" name="zed_front_up_left_camera_frame">
         <!-- Camera +X is mount -Y, +Y is mount +Z; looking -Z is mount +X. -->
-        <!-- ZED X Mini 2.2 mm wide lens: nominal 110 deg H x 80 deg V.
-             Square-pixel aspect = tan(55 deg)/tan(40 deg) ~= 1.702.
-             At height 240, width rounds to 408: actual H FOV ~= 109.94 deg.
+        <!-- ZED X Mini 2.2 mm lens: natively 1920x1200 (16:10) with a 737 px focal length, as adarl's
+             depth_sim lists it (zedxmini2.2mm), the camera the grasp policies are trained with. Scaled by 1/5:
+             384x240, focal 147.4 px, V FOV = 2*atan(120/147.4) ~= 78.30 deg, H FOV ~= 104.96 deg.
+             Stereolabs' nominal 110x80 deg do not fit a 16:10 sensor with square pixels.
              https://support.stereolabs.com/articles/9573039616-where-can-i-find-a-comparison-table-for-the-zed-stereo-cameras -->
-        <camera name="zed_front_up" resolution="408 240" fovy="80"
+        <camera name="zed_front_up" resolution="384 240" fovy="78.30"
                 pos="0 0 0" xyaxes="0 -1 0 0 0 1"/>
     </reference>
     <rgbd camera="zed_front_up" rate="30" topic="/zed_front_up"
@@ -21,11 +22,12 @@
 
     <reference element="body" name="zed_front_down_left_camera_frame">
         <!-- Camera +X is mount -Y, +Y is mount +Z; looking -Z is mount +X. -->
-        <!-- ZED X Mini 2.2 mm wide lens: nominal 110 deg H x 80 deg V.
-             Square-pixel aspect = tan(55 deg)/tan(40 deg) ~= 1.702.
-             At height 240, width rounds to 408: actual H FOV ~= 109.94 deg.
+        <!-- ZED X Mini 2.2 mm lens: natively 1920x1200 (16:10) with a 737 px focal length, as adarl's
+             depth_sim lists it (zedxmini2.2mm), the camera the grasp policies are trained with. Scaled by 1/5:
+             384x240, focal 147.4 px, V FOV = 2*atan(120/147.4) ~= 78.30 deg, H FOV ~= 104.96 deg.
+             Stereolabs' nominal 110x80 deg do not fit a 16:10 sensor with square pixels.
              https://support.stereolabs.com/articles/9573039616-where-can-i-find-a-comparison-table-for-the-zed-stereo-cameras -->
-        <camera name="zed_front_down" resolution="408 240" fovy="80"
+        <camera name="zed_front_down" resolution="384 240" fovy="78.30"
                 pos="0 0 0" xyaxes="0 -1 0 0 0 1"/>
     </reference>
     <rgbd camera="zed_front_down" rate="30" topic="/zed_front_down"

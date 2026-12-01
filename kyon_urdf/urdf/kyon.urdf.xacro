@@ -11,9 +11,11 @@
 
 <!-- ************ Optional ZED Mini cameras ************ -->
 <xacro:include filename="$(find zed_description)/urdf/zed_macro.urdf.xacro"/>
+<!-- The cameras collide with their mesh with the full collision meshes, with its bounding box with the simplified ones -->
+<xacro:property name="ZED_COLLISION_BOX" value="${COLLISION_MESH_SUBFOLDER != 'collision'}"/>
 
 <xacro:if value="${ADD_FU_CAMERA}">
-	<xacro:zed_camera name="zed_front_up" model="zedxm">
+	<xacro:zed_camera name="zed_front_up" model="zedxm" collision_box="${ZED_COLLISION_BOX}">
 		<origin xyz="0 0 0" rpy="0 0 0"/>
 	</xacro:zed_camera>
 	<joint name="zed_front_up_camera_mount_joint" type="fixed">
@@ -24,7 +26,7 @@
 </xacro:if>
 
 <xacro:if value="${ADD_FD_CAMERA}">
-	<xacro:zed_camera name="zed_front_down" model="zedxm">
+	<xacro:zed_camera name="zed_front_down" model="zedxm" collision_box="${ZED_COLLISION_BOX}">
 		<origin xyz="0 0 0" rpy="0 0 0"/>
 	</xacro:zed_camera>
 	<joint name="zed_front_down_camera_mount_joint" type="fixed">
