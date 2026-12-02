@@ -6,40 +6,42 @@ source /opt/xbot/setup.sh
 source /opt/ros/jazzy/setup.bash
 source ~/test_ws/setup.bash
 
-# Test with legs
-xvfb-run -a ros2 launch kyon_mujoco kyon_world.launch arms:=true wheels:=false &
-LAUNCH_MUJOCO=$!
-sleep 5
-xbot2-core -C ~/test_ws/src/iit-kyon-ros-pkg/kyon_config/kyon_basic.yaml --hw mj &
-LAUNCH_XBOT=$!
-sleep 5
-python3 ~/test_ws/src/iit-kyon-ros-pkg/tests/test_comm_joints.py --arms true --wheels false
-LAUNCH_TEST=$!
+TEST_DIR=~/test_ws/src/iit-kyon-ros-pkg
+PIDS=()
 
-kill $LAUNCH_MUJOCO
-kill $LAUNCH_XBOT
-kill $LAUNCH_TEST
-wait $LAUNCH_MUJOCO 2>/dev/null || true
-wait $LAUNCH_XBOT 2>/dev/null || true
-wait $LAUNCH_TEST 2>/dev/null || true
-# kill robot_description_publisher if it's still running (it can be left hanging after killing the main process)
-pkill -f robot_description_publisher 2>/dev/null || true
+# Each background process runs in its own session (setsid), so its pid is also
+# its process group id and we can signal the whole tree (Xvfb, xbot2_mujoco, ...)
+start_bg() {
+    setsid "$@" &
+    PIDS+=($!)
+}
 
-# Test with wheels
-xvfb-run -a ros2 launch kyon_mujoco kyon_world.launch arms:=true wheels:=true &
-LAUNCH_MUJOCO=$!
-sleep 5
-xbot2-core -C ~/test_ws/src/iit-kyon-ros-pkg/kyon_config/kyon_basic.yaml --hw mj &
-LAUNCH_XBOT=$!
-sleep 5
-python3 ~/test_ws/src/iit-kyon-ros-pkg/tests/test_comm_joints.py --arms true --wheels true
-LAUNCH_TEST=$!
+stop_all() {
+    local pid
+    for pid in "${PIDS[@]}"; do kill -TERM -- "-$pid" 2>/dev/null || true; done
+    sleep 2
+    for pid in "${PIDS[@]}"; do kill -KILL -- "-$pid" 2>/dev/null || true; done
+    PIDS=()
+    # leftovers that may have escaped the process groups
+    pkill -f robot_description_publisher 2>/dev/null || true
+    pkill -f xbot2_mujoco 2>/dev/null || true
+    pkill -f xbot2-core 2>/dev/null || true
+    sleep 1
+}
+trap stop_all EXIT
 
-kill $LAUNCH_MUJOCO
-kill $LAUNCH_XBOT
-kill $LAUNCH_TEST
-wait $LAUNCH_MUJOCO 2>/dev/null || true
-wait $LAUNCH_XBOT 2>/dev/null || true
-wait $LAUNCH_TEST 2>/dev/null || true
-# kill robot_description_publisher if it's still running (it can be left hanging after killing the main process)
-pkill -f robot_description_publisher 2>/dev/null || true
+run_test() {
+    local wheels=$1
+    echo "=== MuJoCo test: arms=true wheels=$wheels ==="
+    start_bg xvfb-run -a ros2 launch kyon_mujoco kyon_world.launch arms:=true wheels:=$wheels
+    sleep 5
+    start_bg xbot2-core -C $TEST_DIR/kyon_config/kyon_basic.yaml --hw mj
+    sleep 5
+    local rc=0
+    python3 $TEST_DIR/tests/test_comm_joints.py --arms true --wheels $wheels || rc=$?
+    stop_all
+    return $rc
+}
+
+run_test false
+run_test true
