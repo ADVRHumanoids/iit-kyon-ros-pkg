@@ -54,6 +54,7 @@ xbotcore_plugins:
         wheel_radius: [0.107, 0.107, 0.107, 0.107]
         vel_offset_gain: 1.0
         
+        
     zmq_io:
       type: zmq_io
       thread: nrt_main

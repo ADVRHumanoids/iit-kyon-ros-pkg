@@ -23,6 +23,8 @@
     <arg name="enable_mjctl" default="false"/>
     <arg name="enable_heightscan" default="false"/>
     <arg name="headless" default="false"/>
+    <arg name="web_viewer" default="false"/>
+    <arg name="web_viewer_port" default="8081"/>
 
     <!-- Load the URDF/SRDF into the ROS Parameter Server -->
     <let name="urdf_command"
@@ -43,6 +45,11 @@
     <let name="headless_flag" value="--headless" if="$(var headless)"/>
     <let name="headless_flag" value="" unless="$(var headless)"/>
 
+    <let name="web_viewer_flag" value="--web-viewer" if="$(var web_viewer)"/>
+    <let name="web_viewer_flag" value="" unless="$(var web_viewer)"/>
+    <let name="web_viewer_port_flag" value="--web-port=$(var web_viewer_port)" if="$(var web_viewer)"/>
+    <let name="web_viewer_port_flag" value="" unless="$(var web_viewer)"/>
+
     <executable name="xbot2_mujoco" output="screen" cmd="$(find-pkg-prefix kyon_mujoco)/lib/kyon_mujoco/launch_simulator.bash
         --name kyon
         --urdf-cmd $(var urdf_command)
@@ -53,6 +60,8 @@
         $(var mjctl_flag)
         $(var terrain_scan_body_flag)
         $(var headless_flag)
+        $(var web_viewer_flag)
+        $(var web_viewer_port_flag)
         " >
         <env name="PYTHONUNBUFFERED" value="1" />
     </executable>
