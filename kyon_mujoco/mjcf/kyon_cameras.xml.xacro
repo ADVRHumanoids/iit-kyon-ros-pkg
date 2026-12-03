@@ -30,7 +30,7 @@
         <camera name="zed_front_down" resolution="384 240" fovy="78.30"
                 pos="0 0 0" xyaxes="0 -1 0 0 0 1"/>
     </reference>
-    <rgbd camera="zed_front_down" rate="30" topic="/zed_front_down"
+    <rgbd camera="zed_front_down" rate="60" topic="/zed_front_down"
           frame_id="zed_front_down_optical_frame"/>
 
 </xacro:if>
