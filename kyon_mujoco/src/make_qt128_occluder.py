@@ -20,7 +20,9 @@ import numpy as np
 from ament_index_python.packages import get_package_share_directory
 from xbot2_py_mujoco.mjcf_tools import MjcfGenerator
 
-XACRO_ARGS = ["floating_joint:=true", "upper_body:=false", "legs:=true", "varta:=true"]
+# visual_mesh_subfolder ".": the full resolution pelvis (the URDF defaults to visual_lowres; xacro
+# reads an empty value as the default).
+XACRO_ARGS = ["floating_joint:=true", "upper_body:=false", "legs:=true", "varta:=true", "visual_mesh_subfolder:=."]
 CONFIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config")
 
 

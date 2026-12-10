@@ -16,7 +16,7 @@
         <mesh name="hesai_qt128_occluder" file="hesai_qt128_occluder.stl" inertia="shell"/>
     </asset>
     <reference element="body" name="imu_link">
-        <site name="hesai_qt128" pos="0.6862 0 -0.015" quat="0 0.500689593 -0.865626901 0"/>
+        <site name="hesai_qt128" pos="0.6862 0 -0.075" quat="0 0.500689593 -0.865626901 0"/>
         <geom name="hesai_qt128_occluder" type="mesh" mesh="hesai_qt128_occluder" group="3"
               contype="0" conaffinity="0" density="0"/>
     </reference>
