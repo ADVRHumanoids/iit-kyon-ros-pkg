@@ -100,7 +100,7 @@
 </joint>
 
 
-<!-- Velodyne -->
+<!-- Hesai QT128. Yaw hand-eye calibrated (lio_mapping's fast_lio_hesai.yaml extrinsic_R) -->
 <link name="hesai_lidar"/>
 <joint name="hesai_lidar_joints" type="fixed">
     <origin xyz="0.43 0 0.178" rpy="0 0 2.0928020" />
